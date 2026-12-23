@@ -1,5 +1,11 @@
+import ProfileForm from "./ProfileForm"
 
 export default function App() {
-  return <h1>matcha</h1>
+  return (
+    <main>
+      <h1>matcha</h1>
+      <ProfileForm/>
+    </main>
+  )
 }
 
