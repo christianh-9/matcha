@@ -38,6 +38,7 @@ function readCompany(doc: Document): string {
   return logoAlt.replace(/ Logo$/, '')
 }
 
+// Joins text nodes with spaces so paragraphs & lists items dont run together.
 function textOf(element: Element | null): string {
   if (!element) {
     return ''
