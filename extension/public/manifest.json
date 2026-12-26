@@ -3,7 +3,7 @@
   "name": "matcha",
   "version": "0.1.0",
   "description": "Save job postings and see how well they match your skills.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab", "scripting"],
   "action": {
     "default_popup": "index.html"
   }
