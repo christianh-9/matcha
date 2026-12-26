@@ -1,24 +1,55 @@
+export type YesNo = '' | 'yes' | 'no'
+
 export type Profile = {
-  name: string
+  firstName: string
+  lastName: string
   email: string
+  phone: string
+  location: string
   linkedin: string
   github: string
   website: string
+  school: string
+  degree: string
+  graduationDate: string
+  authorizedToWork: YesNo
+  needsSponsorship: YesNo
   skills: string[]
 }
 
 export const emptyProfile: Profile = {
-  name: '',
+  firstName: '',
+  lastName: '',
   email: '',
+  phone: '',
+  location: '',
   linkedin: '',
   github: '',
   website: '',
+  school: '',
+  degree: '',
+  graduationDate: '',
+  authorizedToWork: '',
+  needsSponsorship: '',
   skills: [],
 }
 
+type StoredProfile = Partial<Profile> & { name?: string }
+
+export function migrateProfile(stored: StoredProfile = {}): Profile {
+  const { name, ...rest } = stored
+  const profile = { ...emptyProfile, ...rest }
+  if (name && !profile.firstName && !profile.lastName) {
+    const [firstName = '', ...others] = name.trim().split(/\s+/)
+    profile.firstName = firstName
+    profile.lastName = others.join(' ')
+  }
+  return profile
+}
+
 export async function loadProfile(): Promise<Profile> {
-  const { profile } = await chrome.storage.local.get<{ profile?: Profile }>('profile')
-  return { ...emptyProfile, ...profile }
+  const { profile } = await chrome.storage.local.get<{ profile?: StoredProfile }>('profile')
+  return migrateProfile(profile)
 }
 
 export async function saveProfile(profile: Profile): Promise<void> {
