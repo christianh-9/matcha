@@ -7,6 +7,7 @@ export default function SavedJobList({ jobs }: { jobs: SavedJob[] }) {
 
   return (
     <section>
+      <h2>Saved jobs ({jobs.length})</h2>
       <ul>
         {jobs.map((job) => (
           <li key={job.url}>

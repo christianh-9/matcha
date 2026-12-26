@@ -16,17 +16,20 @@ export default function JobPanel({ savedJobs, onSave }: Props) {
     readCurrentJob().then(setJob, () => setJob(null))
   }, [])
 
-  if (job == undefined) {
+  if (job === undefined) {
     return null
   }
   if (job === null) {
-    return <p>Open a Greenhouse job posting to save it</p>
+    return <p>Open a Greenhouse job posting to save it.</p>
   }
   const saved = savedJobs.find((savedJob) => savedJob.url === job.url)
 
   return (
     <section>
       <h2>{job.title}</h2>
+      <p>
+        {job.company} · {job.location}
+      </p>
       {saved ? (
         <p role="status">Saved on {new Date(saved.savedAt).toLocaleDateString()}</p>
       ) : (
