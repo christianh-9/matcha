@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { parseSkills } from './profile'
+import { addSkills, parseSkills } from './profile'
 
 describe('parseSkills', () => {
   test('splits on commas and trims whitespace', () => {
@@ -17,5 +17,15 @@ describe('parseSkills', () => {
 
   test('returns an empty list for empty input', () => {
     expect(parseSkills('')).toEqual([])
+  })
+})
+
+describe('addSkills', () => {
+  test('adds new skills after the existing ones', () => {
+    expect(addSkills(['Python'], 'React, SQL')).toEqual(['Python', 'React', 'SQL'])
+  })
+
+  test('ignores skills that are already there', () => {
+    expect(addSkills(['Python'], 'python')).toEqual(['Python'])
   })
 })

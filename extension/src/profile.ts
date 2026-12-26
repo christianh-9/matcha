@@ -38,3 +38,7 @@ export function parseSkills(input: string): string[] {
   }
   return skills
 }
+
+export function addSkills(skills: string[], input: string): string[] {
+  return parseSkills([...skills, input].join(','))
+}
