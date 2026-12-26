@@ -1,54 +1,48 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 
 import { emptyProfile } from './profile'
 import ProfileForm from './ProfileForm'
+import { fakeStorage } from './testing/fakeStorage'
 
-let stored: Record<string, unknown>
-
-beforeEach(() => {
-  stored = {}
-  vi.stubGlobal('chrome', {
-    storage: {
-      local: {
-        get: async (key: string) => ({ [key]: stored[key] }),
-        set: async (items: Record<string, unknown>) => {
-          Object.assign(stored, items)
-        },
-      },
-    },
-  })
-})
+function stubStorage(stored: Record<string, unknown> = {}) {
+  const storage = fakeStorage(stored)
+  vi.stubGlobal('chrome', { storage: { local: storage.local } })
+  return storage.stored
+}
 
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
 })
 
-test('saves the profile with parsed skills', async () => {
+test('saves the profile', async () => {
+  const stored = stubStorage()
   render(<ProfileForm />)
 
-  fireEvent.change(await screen.findByLabelText('Name'), {
-    target: { value: 'Ada Lovelace' },
+  fireEvent.change(await screen.findByLabelText('First name'), { target: { value: 'Ada' } })
+  fireEvent.change(screen.getByLabelText('Authorized to work in the US?'), {
+    target: { value: 'yes' },
   })
-  fireEvent.change(screen.getByLabelText('Skills (comma-separated)'), {
-    target: { value: 'Python, react, python' },
-  })
+  fireEvent.change(screen.getByLabelText('Add a skill'), { target: { value: 'Python, SQL' } })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
   await screen.findByRole('status')
   expect(stored.profile).toEqual({
     ...emptyProfile,
-    name: 'Ada Lovelace',
-    skills: ['Python', 'react'],
+    firstName: 'Ada',
+    authorizedToWork: 'yes',
+    skills: ['Python', 'SQL'],
   })
 })
 
-test('loads a saved profile', async () => {
-  stored.profile = { ...emptyProfile, name: 'Ada Lovelace', skills: ['Python', 'SQL'] }
+test('loads a profile saved in the old format', async () => {
+  stubStorage({ profile: { name: 'Ada Lovelace', email: 'ada@example.com', skills: ['Python'] } })
 
   render(<ProfileForm />)
 
-  expect(await screen.findByLabelText('Name')).toHaveProperty('value', 'Ada Lovelace')
-  expect(screen.getByLabelText('Skills (comma-separated)')).toHaveProperty('value', 'Python, SQL')
+  expect(await screen.findByLabelText('First name')).toHaveProperty('value', 'Ada')
+  expect(screen.getByLabelText('Last name')).toHaveProperty('value', 'Lovelace')
+  expect(screen.getByLabelText('Email')).toHaveProperty('value', 'ada@example.com')
+  expect(screen.getByRole('button', { name: 'Remove Python' })).toBeDefined()
 })
