@@ -3,7 +3,14 @@ import { type KeyboardEvent, useEffect, useState } from 'react'
 import JobPanel from './JobPanel'
 import ProfileForm from './ProfileForm'
 import SavedJobList from './SavedJobList'
-import { loadSavedJobs, type SavedJob, saveJob } from './savedJobs'
+import {
+  type JobStatus,
+  loadSavedJobs,
+  removeJob,
+  type SavedJob,
+  saveJob,
+  updateJobStatus,
+} from './savedJobs'
 
 type Tab = 'job' | 'saved' | 'profile'
 
@@ -21,6 +28,10 @@ export default function App() {
     job: 'Job',
     saved: `Saved (${jobs?.length ?? 0})`,
     profile: 'Profile',
+  }
+
+  function changeStatus(url: string, status: JobStatus) {
+    void updateJobStatus(url, status).then(setJobs)
   }
 
   function moveFocus(event: KeyboardEvent) {
@@ -54,7 +65,11 @@ export default function App() {
       </div>
       <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === 'job' && jobs && (
-          <JobPanel savedJobs={jobs} onSave={(job) => void saveJob(job).then(setJobs)} />
+          <JobPanel
+            savedJobs={jobs}
+            onSave={(job) => void saveJob(job).then(setJobs)}
+            onStatusChange={changeStatus}
+          />
         )}
         {tab === 'saved' &&
           jobs &&
