@@ -38,7 +38,17 @@ test('shows when the job is already saved', async () => {
   const saved = { title: '', company: '', location: '', description: '', url: JOB_URL }
 
   render(
-    <JobPanel savedJobs={[{ ...saved, savedAt: '2026-12-24T10:00:00.000Z' }]} onSave={vi.fn()} />,
+    <JobPanel
+      savedJobs={[
+        {
+          ...saved,
+          status: 'saved',
+          savedAt: '2026-12-24T10:00:00.000Z',
+          statusUpdatedAt: '2026-12-24T10:00:00.000Z',
+        },
+      ]}
+      onSave={vi.fn()}
+    />,
   )
 
   expect((await screen.findByRole('status')).textContent).toMatch(/^Saved on /)
