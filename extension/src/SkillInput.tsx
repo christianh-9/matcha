@@ -15,10 +15,10 @@ export default function SkillInput({ skills, onChange }: Props) {
   }
 
   return (
-    <div>
-      <ul aria-label="Skills">
+    <div className="skill-input">
+      <ul className="chips" aria-label="Skills">
         {skills.map((skill) => (
-          <li key={skill}>
+          <li key={skill} className="chip">
             {skill}
             <button
               type="button"
