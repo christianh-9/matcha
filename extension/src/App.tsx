@@ -74,7 +74,11 @@ export default function App() {
         {tab === 'saved' &&
           jobs &&
           (jobs.length > 0 ? (
-            <SavedJobList jobs={jobs} />
+            <SavedJobList
+              jobs={jobs}
+              onStatusChange={changeStatus}
+              onRemove={(url) => void removeJob(url).then(setJobs)}
+            />
           ) : (
             <p className="muted">No saved jobs yet.</p>
           ))}
