@@ -184,3 +184,10 @@ select {
   width: 100%;
   box-sizing: border-box;
 }
+
+.job-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}

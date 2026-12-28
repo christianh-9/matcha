@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
 
 import { readCurrentJob } from './currentTab'
-import type { SavedJob } from './savedJobs'
+import type { JobStatus, SavedJob } from './savedJobs'
 import type { JobPosting } from './sites/types'
+import StatusSelect from './StatusSelect'
 
 type Props = {
   savedJobs: SavedJob[]
   onSave: (job: JobPosting) => void
+  onStatusChange: (url: string, status: JobStatus) => void
 }
 
-export default function JobPanel({ savedJobs, onSave }: Props) {
+export default function JobPanel({ savedJobs, onSave, onStatusChange }: Props) {
   const [job, setJob] = useState<JobPosting | null | undefined>(undefined)
 
   useEffect(() => {
@@ -31,9 +33,22 @@ export default function JobPanel({ savedJobs, onSave }: Props) {
         {job.company} · {job.location}
       </p>
       {saved ? (
-        <p role="status" className="badge">
-          Saved on {new Date(saved.savedAt).toLocaleDateString()}
-        </p>
+        <div className="job-actions">
+          <StatusSelect
+            label="Status"
+            status={saved.status}
+            onChange={(status) => onStatusChange(job.url, status)}
+          />
+          {saved.status === 'saved' && (
+            <button
+              type="button"
+              className="primary"
+              onClick={() => onStatusChange(job.url, 'applied')}
+            >
+              Mark as applied
+            </button>
+          )}
+        </div>
       ) : (
         <button type="button" className="primary" onClick={() => onSave(job)}>
           Save job
