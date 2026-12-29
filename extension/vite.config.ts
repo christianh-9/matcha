@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  input: ['index.html', 'dashboard.html'],
   test: {
     environment: 'jsdom',
   },
