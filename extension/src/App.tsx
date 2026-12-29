@@ -71,6 +71,11 @@ export default function App() {
             onStatusChange={changeStatus}
           />
         )}
+        {tab === 'saved' && (
+          <a href="dashboard.html" target="_blank">
+            Open dashboard
+          </a>
+        )}
         {tab === 'saved' &&
           jobs &&
           (jobs.length > 0 ? (
