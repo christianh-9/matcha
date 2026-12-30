@@ -10,6 +10,16 @@ import {
   updateJobStatus,
 } from './savedJobs'
 import StatusSelect from './StatusSelect'
+import { jobsToCsv } from './csv'
+
+function download(text: string, filename: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}
 
 function formatDate(iso?: string) {
   return iso ? new Date(iso).toLocaleDateString() : '—'
@@ -58,6 +68,13 @@ export default function Dashboard() {
         </label>
         <button type="button" onClick={() => setNewestFirst(!newestFirst)}>
           {newestFirst ? 'Newest first' : 'Oldest first'}
+        </button>
+        <button
+          type="button"
+          disabled={shown.length === 0}
+          onClick={() => download(jobsToCsv(shown), 'matcha-jobs.csv')}
+        >
+          Export CSV
         </button>
       </div>
       {shown.length === 0 ? (
