@@ -63,6 +63,9 @@ SKILLS: dict[str, list[str]] = {
     "Pytest": ["pytest"],
 }
 
+_BEFORE = r"(?<![\w+#.])"
+_AFTER = r"(?![\w+#])"
+
 
 def _alias_pattern(alias: str) -> str:
     escaped = re.escape(alias)
@@ -71,11 +74,22 @@ def _alias_pattern(alias: str) -> str:
 
 _PATTERNS = {
     skill: re.compile(
-        r"(?<![\w+#.])(?:" + "|".join(_alias_pattern(alias) for alias in aliases) + r")(?![\w+#])"
+        _BEFORE + "(?:" + "|".join(_alias_pattern(alias) for alias in aliases) + ")" + _AFTER
     )
     for skill, aliases in SKILLS.items()
+}
+_CANONICAL = {alias.lower(): skill for skill, aliases in SKILLS.items() for alias in aliases} | {
+    skill.lower(): skill for skill in SKILLS
 }
 
 
 def extract_skills(text: str) -> list[str]:
     return sorted(skill for skill, pattern in _PATTERNS.items() if pattern.search(text))
+
+
+def canonical_skill(name: str) -> str:
+    return _CANONICAL.get(name.strip().lower(), name.strip())
+
+
+def mentions(text: str, phrase: str) -> bool:
+    return re.search(_BEFORE + f"(?i:{re.escape(phrase)})" + _AFTER, text) is not None
