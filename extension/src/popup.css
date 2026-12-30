@@ -229,3 +229,18 @@ th {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.match {
+  margin-top: 12px;
+
+  h3 {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.chip.missing {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}

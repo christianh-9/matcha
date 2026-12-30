@@ -4,6 +4,7 @@ import { readCurrentJob } from './currentTab'
 import type { JobStatus, SavedJob } from './savedJobs'
 import type { JobPosting } from './sites/types'
 import StatusSelect from './StatusSelect'
+import MatchSummary from './MatchSummary'
 
 type Props = {
   savedJobs: SavedJob[]
@@ -54,6 +55,7 @@ export default function JobPanel({ savedJobs, onSave, onStatusChange }: Props) {
           Save job
         </button>
       )}
+      <MatchSummary description={job.description} />
     </section>
   )
 }
