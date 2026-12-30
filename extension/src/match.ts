@@ -10,7 +10,7 @@ export async function fetchMatch(description: string, profileSkills: string[]): 
   const response = await fetch(`${API_URL}/match`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ description, profileSkills: profileSkills }),
+    body: JSON.stringify({ description, profile_skills: profileSkills }),
   })
   if (!response.ok) {
     throw new Error(`Match request failed: ${response.status}`)
