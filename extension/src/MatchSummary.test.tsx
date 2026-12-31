@@ -7,7 +7,7 @@ import { fakeStorage } from './testing/fakeStorage'
 function setup(skills: string[], response: Promise<Response>) {
   const fetch = vi.fn<typeof globalThis.fetch>(() => response)
   vi.stubGlobal('fetch', fetch)
-  vi.stubGlobal('chrome', { storage: { local: fakeStorage({ profile: { skills } }).local } })
+  vi.stubGlobal('chrome', { storage: { sync: fakeStorage({ profile: { skills } }).local } })
   render(<MatchSummary description="Python and Go services" />)
 
   return fetch
