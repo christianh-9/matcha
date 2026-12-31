@@ -18,7 +18,7 @@ export default function ResumeImport({ skills, onChange }: Props) {
       onChange(merged)
       setMessage(`Added ${added} ${added === 1 ? 'skill' : 'skills'} from your resume.`)
     } catch {
-      setMessage('Couldnt read that resume. Is the backend running?')
+      setMessage("Couldn't read that resume. Is the backend running?")
     }
   }
 
