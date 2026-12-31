@@ -14,7 +14,7 @@ export default function ResumeImport({ skills, onChange }: Props) {
   async function importResume(file: File) {
     try {
       const merged = addSkills(skills, (await fetchResumeSkills(file)).join(','))
-      const added = (merged.length = skills.length)
+      const added = merged.length - skills.length
       onChange(merged)
       setMessage(`Added ${added} ${added === 1 ? 'skill' : 'skills'} from your resume.`)
     } catch {
@@ -33,10 +33,10 @@ export default function ResumeImport({ skills, onChange }: Props) {
   return (
     <div className="resume-import">
       <label>
-        Improt from resume (PDF)
+        Import from resume (PDF)
         <input type="file" accept="application/pdf" onChange={pickFile} />
       </label>
-      {message && <p className="muted"></p>}
+      <p className="muted">{message}</p>
     </div>
   )
 }
