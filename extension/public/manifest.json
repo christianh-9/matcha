@@ -3,6 +3,7 @@
   "name": "matcha",
   "version": "0.1.0",
   "description": "Save job postings and see how well they match your skills.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzgC2S57SRCHlC1z1M4buWhXz5b8OysNxGRcZIONKn8honITL48mWua+WSsNEBBrKv5O2IPJ7Z7rnOCJjqR1k0VqvadpED7OgjK435/1rBSz+gHEn0/4yD+ubLf5rAxcO8QetvuJQ+z7tAzf5f+pWCnvfZ0fSp0VM55FSqUY3r4LaFYpE24y+FA5zzkGRyfq+HVyo1czBBwYjXKbnvxABW/rM2s8GiMFMnx9bck2i0NON3mZ0Wxocw/OKckd2Kz9ptCt7+PuYN/3Jru6ab3743ViGJwGKocNrEaSU0GOiiahm8mwPH/rNNAIqkuIK/cMNENXubxAt9tj3qGe4zbw2EwIDAQAB",
   "permissions": ["storage", "activeTab", "scripting"],
   "action": {
     "default_popup": "index.html"
