@@ -1,10 +1,10 @@
-const API_URL = 'http://localhost:8000'
-
 export type Match = {
   score: number | null
   matched: string[]
   missing: string[]
 }
+
+export const API_URL = 'http://localhost:8000'
 
 export async function fetchMatch(description: string, profileSkills: string[]): Promise<Match> {
   const response = await fetch(`${API_URL}/match`, {

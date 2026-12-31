@@ -5,6 +5,7 @@ description = "API for matcha: saved jobs, profiles, and skill matching"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.168.4",
+    "pypdf>=7.4.2",
 ]
 
 [tool.pytest.ini_options]
