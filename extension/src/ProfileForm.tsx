@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { loadProfile, type Profile, saveProfile, type YesNo } from './profile'
 import SkillInput from './SkillInput'
+import ResumeImport from './ResumeImport'
 
 type TextField = Exclude<keyof Profile, 'authorizedToWork' | 'needsSponsorship' | 'skills'>
 type Question = 'authorizedToWork' | 'needsSponsorship'
@@ -103,6 +104,7 @@ export default function ProfileForm() {
       <fieldset>
         <legend>Skills</legend>
         <SkillInput skills={profile.skills} onChange={(skills) => update({ skills })} />
+        <ResumeImport skills={profile.skills} onChange={(skills) => update({ skills })} />
       </fieldset>
       <button type="submit">Save</button>
       {saved && <p role="status">Saved</p>}

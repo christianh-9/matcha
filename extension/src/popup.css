@@ -244,3 +244,9 @@ th {
   border: 1px solid var(--border);
   color: var(--muted);
 }
+
+.resume-import input {
+  padding: 0;
+  border: 0;
+  background: none;
+}
