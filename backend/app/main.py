@@ -45,4 +45,4 @@ def resume_skills(file: UploadFile) -> ResumeSkills:
         text = resume_text(data)
     except PyPdfError:
         raise HTTPException(status_code=422, detail="Could not read that PDF") from None
-    return ResumeSkills(skill=extract_skills(text))
+    return ResumeSkills(skills=extract_skills(text))
