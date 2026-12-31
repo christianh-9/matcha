@@ -48,12 +48,12 @@ export function migrateProfile(stored: StoredProfile = {}): Profile {
 }
 
 export async function loadProfile(): Promise<Profile> {
-  const { profile } = await chrome.storage.local.get<{ profile?: StoredProfile }>('profile')
+  const { profile } = await chrome.storage.sync.get<{ profile?: StoredProfile }>('profile')
   return migrateProfile(profile)
 }
 
 export async function saveProfile(profile: Profile): Promise<void> {
-  await chrome.storage.local.set({ profile })
+  await chrome.storage.sync.set({ profile })
 }
 
 export function parseSkills(input: string): string[] {

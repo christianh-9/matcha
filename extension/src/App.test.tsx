@@ -6,7 +6,7 @@ import { fakeStorage } from './testing/fakeStorage'
 
 beforeEach(() => {
   vi.stubGlobal('chrome', {
-    storage: { local: fakeStorage().local },
+    storage: { local: fakeStorage().local, sync: fakeStorage().local },
     tabs: { query: async () => [] },
   })
 })
