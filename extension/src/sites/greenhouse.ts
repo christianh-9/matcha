@@ -1,4 +1,5 @@
 import type { JobPosting } from './types'
+import { textOf } from './text'
 
 const GREENHOUSE_HOST = /^(job-)?boards(\.eu)?\.greenhouse\.io$/
 const JOB_PATH = /^\/[^/]+\/jobs\/\d+\/?$/
@@ -36,18 +37,4 @@ function readCompany(doc: Document): string {
 
   const logoAlt = doc.querySelector('img[alt$=" Logo"]')?.getAttribute('alt') ?? ''
   return logoAlt.replace(/ Logo$/, '')
-}
-
-// Joins text nodes with spaces so paragraphs & lists items dont run together.
-function textOf(element: Element | null): string {
-  if (!element) {
-    return ''
-  }
-
-  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-  const parts: string[] = []
-  while (walker.nextNode()) {
-    parts.push(walker.currentNode.textContent ?? '')
-  }
-  return parts.join(' ').replace(/\s+/g, ' ').trim()
 }
