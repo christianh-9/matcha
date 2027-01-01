@@ -7,7 +7,7 @@ import { fakeStorage } from './testing/fakeStorage'
 
 function stubStorage(stored: Record<string, unknown> = {}) {
   const storage = fakeStorage(stored)
-  vi.stubGlobal('chrome', { storage: { sync: storage.local } })
+  vi.stubGlobal('chrome', { storage: { sync: storage.local, local: fakeStorage().local } })
   return storage.stored
 }
 

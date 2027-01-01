@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
+import { fakeStorage } from './testing/fakeStorage'
 
 import ResumeImport from './ResumeImport'
 
@@ -8,6 +9,7 @@ const resume = new File(['%PDF'], 'resume.pdf', { type: 'application/pdf' })
 function upload(skills: string[], response: Promise<Response>) {
   const fetch = vi.fn<typeof globalThis.fetch>(() => response)
   vi.stubGlobal('fetch', fetch)
+  vi.stubGlobal('chrome', { storage: { local: fakeStorage().local } })
   const onChange = vi.fn()
   render(<ResumeImport skills={skills} onChange={onChange} />)
   fireEvent.change(screen.getByLabelText('Import from resume (PDF)'), {
@@ -36,7 +38,9 @@ test('says when the resume could not be read', async () => {
   const { onChange } = upload(['Python'], Promise.resolve(new Response('', { status: 422 })))
 
   expect(
-    await screen.findByText("Couldn't read that resume. Is the backend running?"),
+    await screen.findByText(
+      "Resume saved, but its skills couldn't be read. Is the backend running?",
+    ),
   ).toBeDefined()
   expect(onChange).not.toHaveBeenCalled()
 })
