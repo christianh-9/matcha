@@ -1,9 +1,9 @@
-import { isGreenhouseJobUrl, readGreenhouseJob } from './sites/greenhouse'
+import { isSupportedJobUrl, readJob } from './sites'
 import type { JobPosting } from './sites/types'
 
 export async function readCurrentJob(): Promise<JobPosting | null> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
-  if (tab?.id === undefined || !tab.url || !isGreenhouseJobUrl(tab.url)) {
+  if (tab?.id === undefined || !tab.url || !isSupportedJobUrl(tab.url)) {
     return null
   }
 
@@ -15,5 +15,5 @@ export async function readCurrentJob(): Promise<JobPosting | null> {
     return null
   }
   const doc = new DOMParser().parseFromString(injection.result, 'text/html')
-  return readGreenhouseJob(doc, tab.url)
+  return readJob(doc, tab.url)
 }

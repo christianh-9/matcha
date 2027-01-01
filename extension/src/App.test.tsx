@@ -20,7 +20,7 @@ test('opens on the job tab', async () => {
 
   expect(screen.getByRole('heading', { name: 'matcha' })).toBeDefined()
   expect(screen.getByRole('tab', { name: 'Job' }).getAttribute('aria-selected')).toBe('true')
-  await screen.findByText('Open a Greenhouse job posting to save it.')
+  await screen.findByText('Open a Greenhouse or Lever job posting to save it.')
 })
 
 test('switches tabs when one is clicked', async () => {
@@ -29,7 +29,7 @@ test('switches tabs when one is clicked', async () => {
   fireEvent.click(await screen.findByRole('tab', { name: 'Saved (0)' }))
 
   expect(screen.getByText('No saved jobs yet.')).toBeDefined()
-  expect(screen.queryByText('Open a Greenhouse job posting to save it.')).toBeNull()
+  expect(screen.queryByText('Open a Greenhouse or Lever job posting to save it.')).toBeNull()
 })
 
 test('moves between tabs with the arrow keys', async () => {
