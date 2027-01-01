@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-
+import Autofill from './Autofill'
 import { readCurrentJob } from './currentTab'
 import type { JobStatus, SavedJob } from './savedJobs'
 import type { JobPosting } from './sites/types'
 import StatusSelect from './StatusSelect'
 import MatchSummary from './MatchSummary'
+import { isGreenhouseJobUrl } from './sites/greenhouse'
 
 type Props = {
   savedJobs: SavedJob[]
@@ -55,6 +56,7 @@ export default function JobPanel({ savedJobs, onSave, onStatusChange }: Props) {
           Save job
         </button>
       )}
+      {isGreenhouseJobUrl(job.url) && <Autofill />}
       <MatchSummary description={job.description} />
     </section>
   )
