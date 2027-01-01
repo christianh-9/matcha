@@ -1,10 +1,16 @@
 import type { Profile } from '../profile'
+import type { StoredResume } from '../resume'
 
 export type AutofillValues = Pick<
   Profile,
   'firstName' | 'lastName' | 'email' | 'phone' | 'linkedin' | 'github' | 'website'
 >
-export function fillGreenhouseForm(values: AutofillValues): string[] {
+
+// Runs inside the job page, so it must not use imports our outer variables.
+export function fillGreenhouseForm(
+  values: AutofillValues,
+  resume: StoredResume | null = null,
+): string[] {
   const byId: [string, keyof AutofillValues][] = [
     ['first_name', 'firstName'],
     ['last_name', 'lastName'],
@@ -39,6 +45,15 @@ export function fillGreenhouseForm(values: AutofillValues): string[] {
     if (match) {
       fill(document.getElementById(label.getAttribute('for') ?? ''), match[1])
     }
+  }
+  const resumeInput = form.querySelector('#resume')
+  if (resume && resumeInput instanceof HTMLInputElement && !resumeInput.files?.length) {
+    const bytes = Uint8Array.from(atob(resume.dataUrl.split(',')[1]), (char) => char.charCodeAt(0))
+    const transfer = new DataTransfer()
+    transfer.items.add(new File([bytes], resume.name, { type: 'application/pdf' }))
+    resumeInput.files = transfer.files
+    resumeInput.dispatchEvent(new Event('change', { bubbles: true }))
+    filled.push('resume')
   }
   return filled
 }
