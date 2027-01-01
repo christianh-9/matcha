@@ -250,3 +250,7 @@ th {
   border: 0;
   background: none;
 }
+
+.autofill {
+  margin-top: 8px;
+}
