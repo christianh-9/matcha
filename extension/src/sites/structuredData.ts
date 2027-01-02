@@ -4,6 +4,7 @@ import type { JobPosting } from './types'
 const JOB_URLS = [
   /^(https:\/\/jobs\.ashbyhq\.com\/[^/]+\/([0-9a-f-]{36}))(\/application)?\/?$/,
   /^(https:\/\/apply\.workable\.com\/[^/]+\/j\/([0-9A-F]+))(\/apply)?\/?$/,
+  /^(https:\/\/[^/.]+\.wd\d+\.myworkdayjobs\.com\/.+\/job\/.+_([^_/]+?)(?:-\d{1,2})?)(\/apply)?\/?$/,
 ]
 
 type Data = Record<string, unknown>
@@ -20,7 +21,7 @@ export function readStructuredJob(doc: Document, url: string): JobPosting | null
   }
   return {
     title: text(data.title),
-    company: text(record(data.hiringOrganization).name),
+    company: text(record(data.hiringOrganization).name) || workdayCompany(job.url),
     location: readLocation(data),
     description: [data.description, data.qualifications].map(htmlToText).join(' ').trim(),
     url: job.url,
@@ -32,7 +33,9 @@ function parseJobUrl(url: string): { url: string; id: string } | null {
   const match = JOB_URLS.map((pattern) => address.match(pattern)).find(Boolean)
   return match ? { url: match[1], id: match[2] } : null
 }
-
+function workdayCompany(url: string): string {
+  return url.match(/^https:\/\/([^.]+)\.wd\d/)?.[1] ?? ''
+}
 function findJobData(doc: Document, id: string): Data | null {
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
     const data = parseJson(script.textContent ?? '')

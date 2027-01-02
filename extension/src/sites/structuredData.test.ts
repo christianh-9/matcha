@@ -58,3 +58,14 @@ test('ignores data for another job and broken data', () => {
   expect(readStructuredJob(page(JSON.stringify(other)), ASHBY_URL)).toBeNull()
   expect(readStructuredJob(page('{broken'), ASHBY_URL)).toBeNull()
 })
+
+test('reads a reposted Workday job without a company name', () => {
+  const url =
+    'https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Austin/Backend-Engineer_JR-0109305-1'
+  const workday = { ...data, identifier: { value: 'JR-0109305' }, hiringOrganization: {} }
+
+  const job = readStructuredJob(page(JSON.stringify(workday)), url)
+
+  expect(job?.company).toBe('acme')
+  expect(job?.url).toBe(url)
+})
