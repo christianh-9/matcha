@@ -2,7 +2,7 @@ import { textOf } from './text'
 import type { JobPosting } from './types'
 
 const LEVER_HOST = /^jobs(\.eu)?\.lever\.co$/
-const JOB_PATH = /^\/[^/]+\/[0-9a-f-]{36}\/?$/
+const JOB_PATH = /^(\/[^/]+\/[0-9a-f-]{36})(\/apply)?\/?$/
 const DESCRIPTION =
   '[data-qa="job-description"], [data-qa="posting-requirements"], [data-qa="closing-description"]'
 
@@ -15,7 +15,7 @@ export function readLeverJob(doc: Document, url: string): JobPosting | null {
   if (!isLeverJobUrl(url)) {
     return null
   }
-  const title = textOf(doc.querySelector('.posting-headline h2'))
+  const title = textOf(doc.querySelector('.posting-headline h2, .posting-header h2'))
   if (!title) {
     return null
   }
@@ -26,7 +26,7 @@ export function readLeverJob(doc: Document, url: string): JobPosting | null {
     company: readCompany(doc, title),
     location: textOf(doc.querySelector('.posting-categories .location')),
     description: Array.from(doc.querySelectorAll(DESCRIPTION), textOf).join(' '),
-    url: origin + pathname,
+    url: origin + pathname.replace(JOB_PATH, '$1'),
   }
 }
 

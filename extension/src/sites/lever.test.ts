@@ -10,15 +10,16 @@ function parse(html: string): Document {
 }
 
 describe('isLeverJobUrl', () => {
-  test.each([JOB_URL, `${JOB_URL}?lever-source=LinkedIn`, JOB_URL.replace('jobs.', 'jobs.eu.')])(
-    'accepts %s',
-    (url) => {
-      expect(isLeverJobUrl(url)).toBe(true)
-    },
-  )
+  test.each([
+    JOB_URL,
+    `${JOB_URL}/apply`,
+    `${JOB_URL}?lever-source=LinkedIn`,
+    JOB_URL.replace('jobs.', 'jobs.eu.'),
+  ])('accepts %s', (url) => {
+    expect(isLeverJobUrl(url)).toBe(true)
+  })
   test.each([
     'https://jobs.lever.co/acme',
-    `${JOB_URL}/apply`,
     'https://jobs.lever.co.evil.com/acme/8befaec7-bb9f-4cf3-a48c-46b5e3886bf3',
     'not a url',
   ])('rejects %s', (url) => {
@@ -34,6 +35,15 @@ describe('readLeverJob', () => {
       location: 'Austin, TX',
       description:
         'We build robots for warehouses. Go and PostgreSQL Kubernetes We value diverse teams.',
+      url: JOB_URL,
+    })
+  })
+
+  test('reads an application page under the posting URL', () => {
+    const doc = parse('<div class="posting-header"><h2>Backend Engineer</h2></div>')
+    expect(readLeverJob(doc, `${JOB_URL}/apply`)).toMatchObject({
+      title: 'Backend Engineer',
+      description: '',
       url: JOB_URL,
     })
   })
