@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { loadResume } from './resume'
 
 import { loadProfile } from './profile'
 import { fillGreenhouseForm } from './sites/greenhouseForm'
@@ -12,7 +13,7 @@ async function autofill(): Promise<number> {
   const [injection] = await chrome.scripting.executeScript({
     target: { tabId: tab.id },
     func: fillGreenhouseForm,
-    args: [{ firstName, lastName, email, phone, linkedin, github, website }],
+    args: [{ firstName, lastName, email, phone, linkedin, github, website }, await loadResume()],
   })
   return injection?.result?.length ?? 0
 }

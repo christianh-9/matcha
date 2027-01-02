@@ -9,7 +9,8 @@ const profile = { firstName: 'Ada', email: 'ada@example.com', skills: ['Python']
 function setup(executeScript: () => Promise<unknown>) {
   const spy = vi.fn(executeScript)
   vi.stubGlobal('chrome', {
-    storage: { sync: fakeStorage({ profile }).local },
+    storage: { sync: fakeStorage({ profile }).local, local: fakeStorage().local },
+    website: '',
     tabs: { query: async () => [{ id: 7 }] },
     scripting: { executeScript: spy },
   })
@@ -43,6 +44,7 @@ test('fills the form with profile contact details', async () => {
           github: '',
           website: '',
         },
+        null,
       ],
     }),
   )
