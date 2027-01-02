@@ -6,6 +6,7 @@ import type { JobPosting } from './sites/types'
 import StatusSelect from './StatusSelect'
 import MatchSummary from './MatchSummary'
 import { isGreenhouseJobUrl } from './sites/greenhouse'
+import { isLeverJobUrl } from './sites/lever'
 
 type Props = {
   savedJobs: SavedJob[]
@@ -56,8 +57,8 @@ export default function JobPanel({ savedJobs, onSave, onStatusChange }: Props) {
           Save job
         </button>
       )}
-      {isGreenhouseJobUrl(job.url) && <Autofill />}
-      <MatchSummary description={job.description} />
+      {isGreenhouseJobUrl(job.url) || (isLeverJobUrl(job.url) && <Autofill url={job.url} />)}
+      {job.description && <MatchSummary description={job.description} />}
     </section>
   )
 }

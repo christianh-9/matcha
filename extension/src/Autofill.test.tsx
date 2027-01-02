@@ -10,11 +10,10 @@ function setup(executeScript: () => Promise<unknown>) {
   const spy = vi.fn(executeScript)
   vi.stubGlobal('chrome', {
     storage: { sync: fakeStorage({ profile }).local, local: fakeStorage().local },
-    website: '',
     tabs: { query: async () => [{ id: 7 }] },
     scripting: { executeScript: spy },
   })
-  render(<Autofill />)
+  render(<Autofill url="https://job-boards.greenhouse.io/acme/jobs/1" />)
   fireEvent.click(screen.getByRole('button', { name: 'Autofill application' }))
   return spy
 }
@@ -53,7 +52,7 @@ test('fills the form with profile contact details', async () => {
 test('says when there was nothing to fill', async () => {
   setup(async () => [{ result: [] }])
 
-  expect(await screen.findByText('No empty fields to fill.')).toBeDefined()
+  expect(await screen.findByText('Nothing to fill. Is the application form open?')).toBeDefined()
 })
 
 test('says when the page could not be filled', async () => {
