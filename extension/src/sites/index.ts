@@ -1,10 +1,12 @@
 import { isGreenhouseJobUrl, readGreenhouseJob } from './greenhouse'
 import { isLeverJobUrl, readLeverJob } from './lever'
 import type { JobPosting } from './types'
+import { isStructuredJobUrl, readStructuredJob } from './structuredData'
 
 const SITES = [
   { matches: isGreenhouseJobUrl, read: readGreenhouseJob },
   { matches: isLeverJobUrl, read: readLeverJob },
+  { matches: isStructuredJobUrl, read: readStructuredJob },
 ]
 
 export function isSupportedJobUrl(url: string): boolean {
