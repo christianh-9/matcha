@@ -76,8 +76,6 @@ test('does not read pages that are not Greenhouse jobs', async () => {
 
   render(<JobPanel savedJobs={[]} onSave={vi.fn()} onStatusChange={vi.fn()} />)
 
-  expect(
-    await screen.findByText('Open a Greenhouse or Lever job posting to save it.'),
-  ).toBeDefined()
+  expect(await screen.findByText('Open a supported job posting to save it.')).toBeDefined()
   expect(executeScript).not.toHaveBeenCalled()
 })

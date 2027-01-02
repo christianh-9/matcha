@@ -24,7 +24,7 @@ export default function JobPanel({ savedJobs, onSave, onStatusChange }: Props) {
     return null
   }
   if (job === null) {
-    return <p className="muted">Open a Greenhouse or Lever job posting to save it.</p>
+    return <p className="muted">Open a supported job posting to save it.</p>
   }
   const saved = savedJobs.find((savedJob) => savedJob.url === job.url)
 
